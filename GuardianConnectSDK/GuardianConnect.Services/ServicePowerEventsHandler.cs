@@ -603,7 +603,7 @@ public static class ServicePowerEventsHandler
         {
             case IGuardianNPContract.SystemEventType.NetworkChangeOnNetworkAddressChanged:
                 Logger.LogInformation("Network address  changed");
-                NetworkChangeOnNetworkAddressChanged("Client_NetworkAddressChangedEvent", EventArgs.Empty);
+                //NetworkChangeOnNetworkAddressChanged("Client_NetworkAddressChangedEvent", EventArgs.Empty);
                 break;
             case IGuardianNPContract.SystemEventType.NetworkChangeOnNetworkAvailabilityChanged:
                 var networkAvailabilityEventArg = JsonSerializer.Deserialize(serializedClientEventParameters, NetworkAvailabilityEventArgsContext.Default.NetworkAvailabilityEventArgs);

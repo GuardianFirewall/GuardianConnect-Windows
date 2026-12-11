@@ -71,10 +71,10 @@ public class VPNTransportIKEV2 : ITransportProvider
         VpnResumeParameters = options;
 
         Logger.LogInformation("StartVPNTunnelWithOptions: Evaluating vpn connection parameters...");
-        Logger.LogInformation($"EapuserName: {options.EapuserName}");
-        Logger.LogInformation($"EntryNam: {options.EntryName}");
-        Logger.LogInformation($"VpnHostName: {options.VpnHostName}");
-        Logger.LogInformation($"VpnHostDisplay: {options.VpnHostDisplay}");
+        // Logger.LogInformation($"EapuserName: {options.EapuserName}");
+        // Logger.LogInformation($"EntryNam: {options.EntryName}");
+        // Logger.LogInformation($"VpnHostName: {options.VpnHostName}");
+        // Logger.LogInformation($"VpnHostDisplay: {options.VpnHostDisplay}");
 
         var creds = new NetworkCredential();
 
