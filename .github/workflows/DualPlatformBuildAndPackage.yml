@@ -1,4 +1,3 @@
-
 name: Dual Platform GuardianConnectSDK build and package
 
 on:
@@ -215,17 +214,18 @@ jobs:
 
         # Sign Guardian binaries only  with certificate
       - name: Sign Guardian Binaries with certificate
-        run: Import-Module SignPath
-         
-         Submit-SigningRequest `
-         -OrganizationId "5c1e4170-8bf7-48b1-8542-78374ccc3471" `
-         -ApiToken "${{ secrets.CI_SIGNPATH_USER_TOKEN }}" `
-         -ProjectSlug "Guardian" `
-         -SigningPolicySlug "Guardian_DNSF_Branded" `
-         -ArtifactConfigurationSlug  "NoCPP_SDK_and_SDK_SVC" `
-        -InputArtifactPath "${{ env.unsignedzipfile }}" `
-         -OutputArtifactPath "${{ env.signedzipfile }}" `
-          -WaitForCompletion
+        run: |
+          Import-Module SignPath
+
+          Submit-SigningRequest `
+            -OrganizationId "5c1e4170-8bf7-48b1-8542-78374ccc3471" `
+            -ApiToken "${{ secrets.CI_SIGNPATH_USER_TOKEN }}" `
+            -ProjectSlug "Guardian" `
+            -SigningPolicySlug "Guardian_DNSF_Branded" `
+            -ArtifactConfigurationSlug "NoCPP_SDK_and_SDK_SVC" `
+            -InputArtifactPath "${{ env.unsignedzipfile }}" `
+            -OutputArtifactPath "${{ env.signedzipfile }}" `
+            -WaitForCompletion
       
       # Unzip what has just been signed
       - name: Unzip the newly-created file to list Guardian binaries for SignPath deep-signing
