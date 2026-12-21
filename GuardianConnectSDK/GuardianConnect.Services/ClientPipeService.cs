@@ -258,8 +258,8 @@ public class ClientPipeService : BackgroundService
                         $"ClientPipeService[{threadId}]: Waiting for command from client ...");
                     var commandString = ss.ReadStringAsync().GetAwaiter().GetResult();
                     consecutiveFailures = 0;
-                    _logger.Log(LogLevel.Information,
-                        $"ClientPipeService[{threadId}]: string from client: {commandString}");
+                    // _logger.Log(LogLevel.Information,
+                    //     $"ClientPipeService[{threadId}]: string from client: {commandString}");
                     if (!pipeServer.IsConnected) continue;
                     var cmdToken = commandString[0] - '0';
                     // See if we have a sub-command via text after first command byte
@@ -273,8 +273,8 @@ public class ClientPipeService : BackgroundService
                     else cmdPayload = cmdPayload.Substring(1);
                     var cmd = (IGuardianNPContract.NPCommands)short.Parse(cmdToken.ToString());
 
-                    _logger.Log(LogLevel.Information,
-                        $"ClientPipeService[{threadId}]: Cmd={cmd}, payload='{cmdPayload}");
+                    // _logger.Log(LogLevel.Information,
+                    //     $"ClientPipeService[{threadId}]: Cmd={cmd}, payload='{cmdPayload}");
                     switch (cmd)
                     {
                         case IGuardianNPContract.NPCommands.StartVPNConnection:
