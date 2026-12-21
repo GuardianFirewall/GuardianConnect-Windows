@@ -16,7 +16,9 @@ defaults:
     working-directory: .\GuardianConnectSDK
     
 jobs:
+  
   build-both-architectures:
+    
     strategy:
       matrix:
         configuration: [Release]
