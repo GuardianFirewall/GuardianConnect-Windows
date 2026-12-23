@@ -155,7 +155,6 @@ public static class GRDHousekeepingAPI
             var pet = new PeTokenRequest("pe-token", petRequest.PeToken);
 
             var serializedPetReq = JsonSerializer.Serialize(pet, PeTokenRequestJsonContext.Default.PeTokenRequest);
-            Logger.LogInformation($"CreateSubscriberCredentialForBundleId: serializedPetReq = '{serializedPetReq}'");
             HttpContent content = new StringContent(serializedPetReq);
             content.Headers.Remove("Content-Type");
             content.Headers.Add("Content-Type", "application/json; charset=utf-8");
