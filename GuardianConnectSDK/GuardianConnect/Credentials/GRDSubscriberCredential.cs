@@ -100,7 +100,6 @@ public class GRDSubscriberCredential
         var base64Payload = payloadString + (padSizeForB64 != 4 ? new string('=', padSizeForB64) : "");
 
         var payLoad = Common.DecodeFrom64(base64Payload);
-        Logger.LogInformation($"ParseSubscriberCredentials: jwt payload = '{payLoad}'");
         var subCred = JsonSerializer.Deserialize<GRDSubscriberCredential>(payLoad,
                           GRDSubscriberCredentialJsonContext.Default.GRDSubscriberCredential)
                       ?? throw new InvalidOperationException("Failed to deserialize subscriber credential payload");
